@@ -41,10 +41,10 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          mkdir -p android/licenses
+          cp "$ANDROID_HOME/licenses/"* android/licenses/ || true
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
       - run: cd android && ./gradlew assembleDebug
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_HOME }}
-          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
       - uses: actions/upload-artifact@v4
         with:
           name: arcade-pixel-android-apk
